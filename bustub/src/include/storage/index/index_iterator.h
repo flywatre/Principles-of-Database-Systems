@@ -1,12 +1,6 @@
 //===----------------------------------------------------------------------===//
-//
 //                         CMU-DB Project (15-445/645)
-//                         ***DO NO SHARE PUBLICLY***
-//
 // Identification: src/include/index/index_iterator.h
-//
-// Copyright (c) 2018, Carnegie Mellon University Database Group
-//
 //===----------------------------------------------------------------------===//
 /**
  * index_iterator.h
@@ -22,8 +16,11 @@ namespace bustub {
 INDEX_TEMPLATE_ARGUMENTS
 class IndexIterator {
  public:
-  // you may define your own constructor based on your member variables
+  using LeafPage = BPlusTreeLeafPage<KeyType, ValueType, KeyComparator>;
+
+  // 指向"末尾"的迭代器：page_ 为空
   IndexIterator();
+  IndexIterator(BufferPoolManager *bpm, Page *page, int index);
   ~IndexIterator();  // NOLINT
 
   auto IsEnd() -> bool;
@@ -32,12 +29,13 @@ class IndexIterator {
 
   auto operator++() -> IndexIterator &;
 
-  auto operator==(const IndexIterator &itr) const -> bool { throw std::runtime_error("unimplemented"); }
-
-  auto operator!=(const IndexIterator &itr) const -> bool { throw std::runtime_error("unimplemented"); }
+  auto operator==(const IndexIterator &itr) const -> bool;
+  auto operator!=(const IndexIterator &itr) const -> bool;
 
  private:
-  // add your own private member variables here
+  BufferPoolManager *bpm_{nullptr};
+  Page *page_{nullptr};
+  int index_{0};
 };
 
 }  // namespace bustub

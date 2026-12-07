@@ -1,12 +1,6 @@
 //===----------------------------------------------------------------------===//
-//
 //                         CMU-DB Project (15-445/645)
-//                         ***DO NO SHARE PUBLICLY***
-//
 // Identification: src/include/page/b_plus_tree_leaf_page.h
-//
-// Copyright (c) 2018, Carnegie Mellon University Database Group
-//
 //===----------------------------------------------------------------------===//
 #pragma once
 
@@ -25,30 +19,44 @@ namespace bustub {
  * Store indexed key and record id(record id = page id combined with slot id,
  * see include/common/rid.h for detailed implementation) together within leaf
  * page. Only support unique key.
- *
- * Leaf page format (keys are stored in order):
- *  ----------------------------------------------------------------------
- * | HEADER | KEY(1) + RID(1) | KEY(2) + RID(2) | ... | KEY(n) + RID(n)
- *  ----------------------------------------------------------------------
- *
- *  Header format (size in byte, 28 bytes in total):
- *  ---------------------------------------------------------------------
- * | PageType (4) | LSN (4) | CurrentSize (4) | MaxSize (4) |
- *  ---------------------------------------------------------------------
- *  -----------------------------------------------
- * | ParentPageId (4) | PageId (4) | NextPageId (4)
- *  -----------------------------------------------
  */
 INDEX_TEMPLATE_ARGUMENTS
 class BPlusTreeLeafPage : public BPlusTreePage {
  public:
-  // After creating a new leaf page from buffer pool, must call initialize
-  // method to set default values
   void Init(page_id_t page_id, page_id_t parent_id = INVALID_PAGE_ID, int max_size = LEAF_PAGE_SIZE);
   // helper methods
   auto GetNextPageId() const -> page_id_t;
   void SetNextPageId(page_id_t next_page_id);
   auto KeyAt(int index) const -> KeyType;
+  auto ValueAt(int index) const -> ValueType;
+  void SetKeyAt(int index, const KeyType &key);
+  void SetValueAt(int index, const ValueType &value);
+  void SetKV(int index, const KeyType &key, const ValueType &value);
+  /** 返回键值对的常量引用（供迭代器解引用）。 */
+  auto ItemAt(int index) const -> const MappingType &;
+
+  /** 第一个 >= key 的下标（lower_bound）。 */
+  auto KeyIndex(const KeyType &key, const KeyComparator &comparator) const -> int;
+
+  auto Lookup(const KeyType &key, const KeyComparator &comparator) const -> ValueType;
+
+  /** 插入键值对，返回插入位置；键已存在返回 -1。 */
+  auto Insert(const KeyType &key, const ValueType &value, const KeyComparator &comparator) -> int;
+
+  /** 删除键，成功返回 true。 */
+  auto Remove(const KeyType &key, const KeyComparator &comparator) -> bool;
+
+  /** 把后半部分搬到 recipient。 */
+  void MoveHalfTo(BPlusTreeLeafPage *recipient);
+
+  /** 合并：把 recipient 全部内容接到本节点尾部。 */
+  void MoveAllTo(BPlusTreeLeafPage *recipient);
+
+  /** 借一个：把本节点第一个条目搬到 recipient 尾部。 */
+  void MoveFirstToEndOf(BPlusTreeLeafPage *recipient);
+
+  /** 借一个：把本节点最后一个条目搬到 recipient 头部。 */
+  void MoveLastToFrontOf(BPlusTreeLeafPage *recipient);
 
  private:
   page_id_t next_page_id_;
