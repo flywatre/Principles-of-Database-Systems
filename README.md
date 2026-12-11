@@ -49,6 +49,8 @@ CMU 15-445 BusTub 课程的 **Project 1（缓冲池管理器）** 与 **Project 
 
 ![并发与压力测试](experiment%202/截图/02-并发与压力测试.png)
 
+![gdb 调试会话](experiment%202/截图/03-gdb调试会话.png)
+
 ## 目录结构
 
 ```
@@ -66,7 +68,8 @@ CMU 15-445 BusTub 课程的 **Project 1（缓冲池管理器）** 与 **Project 
 │   ├── 实验二指导文档.md
 │   ├── 实验二设计文档.md
 │   ├── 实验二总结文档.md
-│   ├── 截图/
+│   ├── 截图/                运行截图（3 张）
+│   ├── P2_src.zip            10 个实现文件的源码包
 │   └── Tutorial for Project2.pdf
 │
 ├── 文档/                    环境搭建说明
